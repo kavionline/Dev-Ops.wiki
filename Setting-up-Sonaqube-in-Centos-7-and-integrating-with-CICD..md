@@ -218,6 +218,23 @@ To check if the service is running, run:
 systemctl status sonar
 ```
 
+#### 6. Configure firewall
+Allow the required HTTP port through the system firewall.
+Login as root and execute:
+```
+firewall-cmd --add-service=http --permanent
+firewall-cmd --reload
+systemctl start sonar
+```
+
+Need to disable SELinux:
+```
+sudo setenforce 0
+```
+SonarQube is installed on server, access the dashboard at the following address.
+
+http://192.168.1.100:9000
+
 
 
 
