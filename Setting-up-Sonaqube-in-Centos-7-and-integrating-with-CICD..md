@@ -4,9 +4,9 @@ SonarQube is an open source tool for static code analysis. It is written in Java
 
 ## Setting up Sonarqube Server.
 As the first step need to set up a sonarqube instance in a centos 7 environment.
-Login to the Centos-7 and Change user to root.
+Login to the **Centos-7** and Change user to root.
 
-#### 1. Download and install latest java if not already installed.
+### 1. Download and install latest java if not already installed.
 Download the Oracle SE JDK RPM package by typing:
 ```
 wget --no-cookies --no-check-certificate --header "Cookie:oraclelicense=accept-securebackup-cookie" "http://download.oracle.com/otn-pub/java/jdk/8u171-b11/512cd62ec5174c3487ac17c61aaa89e8/jdk-8u171-linux-x64.rpm"
@@ -25,8 +25,8 @@ yum install java-1.8.0-openjdk
 java -version
 ```
 
-#### 2. Create new user for sonar and the install directory.
-SonarQube has a limitaion with built in elasticsearch that it can not start as root. Because of this installation and configuration must do with the user sonar.
+### 2. Create new user for sonar and the install directory.
+**SonarQube has a limitaion with built in elasticsearch that it can not start as root**. Because of this installation and configuration must do with the user sonar.
 ```
 adduser sonar
 ```
@@ -38,7 +38,7 @@ chown -R sonar:sonar /softwares/sonar
 su sonar
 ```
 
-#### 3. Download and Unzip the latest build from https://www.sonarqube.org/downloads/
+### 3. Download and Unzip the latest build from **https://www.sonarqube.org/downloads/**
 Current latest version is 7.2.1 and the LTS version is 6.7.4
 6.7.4 LTS is preferred for this installation. 
 ```
@@ -51,7 +51,7 @@ sudo unzip sonarqube-6.7.4.zip -d /softwares/sonar
 mv /softwares/sonar/sonarqube-6.7.4 /softwares/sonar/sonarqube
 ```
 
-#### 4. Install postgresql.
+### 4. Install postgresql.
 SonarQube has a inbuilt database for evaluation purposes. When in production mode need to have a separate database connected to it provide stability and long term storage support.
 In this installation postgresql has been selected.
 
@@ -67,7 +67,7 @@ yum -y install postgresql96-server postgresql96-contrib
 ```
 /usr/pgsql-9.6/bin/postgresql96-setup initdb
 ```
-Edit the /var/lib/pgsql/9.6/data/pg_hba.conf to enable MD5-based authentication.
+Edit the **/var/lib/pgsql/9.6/data/pg_hba.conf** to enable MD5-based authentication.
 ```
 vim /var/lib/pgsql/9.6/data/pg_hba.conf
 ```
@@ -118,7 +118,7 @@ Set a password for the newly created user for SonarQube database.
 ```
 ALTER USER sonar WITH ENCRYPTED password '<sonar-password>';
 ```
-Here need to substitute <sonar-password> with a desirable password.
+Here need to substitute ``<sonar-password>``  with a desirable password.
 
 Create a new database for PostgreSQL database by executing:
 ```
@@ -130,7 +130,7 @@ Exit from the psql shell:
 ```
 Switch back to the sudo user by running the exit command.
 
-#### 5. Configure sonarQube.
+### 5. Configure sonarQube.
 Change to sonar user.
 ```
 su sonar
@@ -180,7 +180,7 @@ In this case default port 9000 is selected.
 Save the file and exit from the editor.
 
 
-#### 6. Setting up SonarQube as a service.
+### 6. Setting up SonarQube as a service.
 SonarQube can be started directly using the startup script provided in the installer package. As a matter of convenience, you should setup a Systemd unit file for SonarQube.
 ```
 sudo vim /etc/systemd/system/sonar.service
@@ -215,7 +215,7 @@ To check if the service is running, run:
 systemctl status sonar
 ```
 
-#### 6. Configure firewall
+### 7. Configure firewall
 Allow the required HTTP port through the system firewall.
 Login as root and execute:
 ```
