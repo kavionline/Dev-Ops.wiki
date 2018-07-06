@@ -201,11 +201,8 @@ Restart=always
 
 [Install]
 WantedBy=multi-user.target
-
-Change back to root by typing exit command.
-
 ```
-Start the application by running:
+Change back to root by typing exit command and start the application by running:
 ```
 systemctl start sonar
 ```
