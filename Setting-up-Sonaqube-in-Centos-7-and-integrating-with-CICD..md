@@ -232,8 +232,8 @@ SonarQube is installed on server, access the dashboard at the following address.
 
 http://192.168.1.100:9000
 
-
-
+## Integrating Sonarqube Server with CICD pipeline.
+pending!!!!
 
 
 
