@@ -232,19 +232,60 @@ SonarQube is installed on server, access the dashboard at the following address.
 
 http://192.168.1.100:9000
 
-## Integrating Sonarqube Server with CICD pipeline.
-pending!!!!
+## Integrating Sonarqube Server with CICD pipeline for Java Projects.
 
+### Analyzing Maven Projects.
 
+Need to add follwing sonar plugin to the **pom.xml** file
+``
+<plugin>
+   <groupId>org.codehaus.mojo</groupId>
+   <artifactId>sonar-maven-plugin</artifactId>
+   <version>3.4.1.1168</version>
+</plugin>
+``
+Following properties also need to add in to the **pom.xml** file
+``                     
+<sonar.host.url>http://192.168.1.100:9000</sonar.host.url>
+``
 
+If it is not feasible adding these entries in **pom.xml** these properties can be also included in **~/.m2/settings.xml** file.
+``
+<profile>
+      <id>openncp</id>
+      <activation>
+        <activeByDefault>true</activeByDefault>
+      </activation>
+      <properties>
+            <sonar.host.url>http://192.168.1.100:9000</sonar.host.url>
+      </properties>
+</profile>
+``
 
-
-
-
-
-
-
-
-
-
-
+### Analyzing Gradle Projects.
+Need to add following dependancy to the buildscript tag in **build.gradle** file.
+``
+buildscript {
+    repositories {
+        ...
+        maven {
+            url "https://plugins.gradle.org/m2/"
+        }
+    }
+dependencies {
+    classpath 'org.sonarsource.scanner.gradle:sonarqube-gradle-plugin:2.6'
+    }
+}
+``
+``
+apply plugin: 'org.sonarqube'
+``
+``
+sonarqube {
+  	properties {
+    	property "sonar.projectName", gradle.name
+    	property "sonar.projectKey", project.group+ ":" + gradle.name
+        property 'sonar.host.url','http://192.168.1.100:9000/'
+ 	}
+}
+``
