@@ -106,7 +106,7 @@ State or Province Name (full name) [Some-State]:Western
 Locality Name (eg, city) []:Colombo
 Organization Name (eg, company) []:example inc.
 Organizational Unit Name (eg, section) []:project1-example
-Common Name (e.g. server FQDN or YOUR name) []:appserver
+Common Name (e.g. server FQDN or YOUR name) []:app-kibana
 Email Address []:admin@your_domain.com
 ```
 Both of the files you created will be placed in the appropriate subdirectories of the /etc/ssl directory.
