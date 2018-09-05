@@ -172,5 +172,57 @@ server {
 
 }
 ```
+### 5.Configure reverse proxy to to Cerebro.
+Cerebro runs on port 9000 by default and we are going to configure that to be available on port 9100 with SSL and http authentication.
 
+Use htpasswd to create an admin user, called "cerebroadmin" (you should use another name), that can access the Cerebro web interface
+```
+sudo htpasswd -c /etc/nginx/cerebro.users cerebroadmin
+```
+Enter a password at the prompt. Remember this login, as you will need it to access the  Cerebro web interface.
 
+Copy the /etc/nginx/conf.d/kibana.conf configuration file and create /etc/nginx/conf.d/cerebro.conf 
+Now change the following lines in the cerebro.conf file as below.
+```
+server {
+    listen 8000;
+    return 301 https://$host$request_uri;
+}
+```
+Change above section as below:
+```
+server {
+    listen 8100;
+    return 301 https://$host$request_uri;
+}
+```
+Again changes in the below section:
+```
+    auth_basic "Restricted Access";
+    auth_basic_user_file /etc/nginx/kibana.users;
+
+    location / {
+        proxy_pass http://localhost:5601;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_cache_bypass $http_upgrade;
+    }
+```
+As 
+```
+    auth_basic "Restricted Access";
+    auth_basic_user_file /etc/nginx/cerebro.users;
+
+    location / {
+        proxy_pass http://localhost:9000;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_cache_bypass $http_upgrade;
+    }
+```
+
+Now reverse proxy has been configured to both services. You can specify services in different servers also by changing the ip from "localhost" to relevant ip of the particular server.
